@@ -28,3 +28,8 @@ Route::get('/bienvenida', [PaginaController::class, 'mostrarBienvenida']);
 // El {nombre} entre llaves significa que es un parámetro variable.
 // Laravel llamará al método 'mostrarSaludo' y le pasará lo que venga en {nombre}.
 Route::get('/saludo/{nombre}', [PaginaController::class, 'mostrarSaludo']);
+
+use App\Http\Controllers\ProductoController; // No olvides importar el controlador arriba
+
+// Ruta para la lista de productos
+Route::get('/productos', [ProductoController::class, 'index'])->name('productos.index');

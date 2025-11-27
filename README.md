@@ -1,209 +1,55 @@
-Proyecto Práctica 1: Fundamentos de Laravel (Rutas y Vistas)
+Proyecto Práctica 2: Base de Datos y Eloquent (Laravel)<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://www.google.com/search?q=https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%2520SVG/2%2520Color/laravel-logo-lockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://laravel.com" target="_blank">
-<!-- CORREGIDO: Enlace directo al logo (sin el https://www.google.com/url?sa=E&source=gmail&q=google.com) -->
-<img src="https://www.google.com/search?q=https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%2520SVG/2%2520Color/laravel-logo-lockup-cmyk-red.svg" width="400" alt="Laravel Logo">
-</a>
-</p>
+📋 Descripción del ProyectoEste proyecto corresponde a la Asignación 2 del curso de Laravel. Su objetivo principal es introducir la capa de persistencia de datos en la aplicación.A diferencia de la práctica anterior (donde los datos eran estáticos), en este proyecto se implementa una conexión real a una base de datos SQLite para almacenar, recuperar y mostrar información de manera dinámica.
 
-<p align="center">
-<!-- CORREGIDO: Enlace directo al badge (sin el https://www.google.com/url?sa=E&source=gmail&q=google.com) -->
-<a href="https://www.google.com/search?q=https://github.com/josemanuelmanb875x/Practica_P1/actions"><img src="https://www.google.com/search?q=https://github.com/josemanuelmanb875x/Practica_P1/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-📋 Descripción del Proyecto
-
-Este es un proyecto académico para la Asignación 1, enfocado en los fundamentos de Laravel. Demuestra la implementación de rutas estáticas y dinámicas, el uso de un controlador para manejar la lógica, y la personalización de vistas Blade con CSS moderno (fondo oscuro y acentos en azul).
-
-🎯 Objetivo del Proyecto
-
-Aprender y aplicar los conceptos fundamentales de Laravel:
-
-[✅] Definir rutas estáticas (/bienvenida) y dinámicas (/saludo/{nombre}).
-
-[✅] Crear un controlador (PaginaController) para manejar la lógica de negocio.
-
-[✅] Pasar datos (nombre, longitud, fecha, hora) desde el controlador a la vista.
-
-[✅] Utilizar vistas Blade para presentar la información con un diseño personalizado.
-
-[✅] Configurar la zona horaria de la aplicación (America/Mexico_City).
+🎯 Objetivos de Aprendizaje
+[✅] Conexión a Base de Datos: Configurar Laravel para interactuar con SQLite.
+[✅] Migraciones: Definir la estructura de la tabla productos mediante código PHP (control de versiones de base de datos).
+[✅] Eloquent ORM: Utilizar Modelos (Producto) para interactuar con la base de datos sin escribir SQL manual.
+[✅] Seeders: Automatizar la inserción de datos de prueba para poblar la base de datos inicialmente.
+[✅] Vistas Dinámicas: Mostrar los datos recuperados en una tabla HTML estilizada.
 
 ✨ Características Implementadas
+1. Gestión de Productos (Inventario)Se creó un sistema básico para listar productos almacenados en la base de datos.
+Estructura de Datos: Tabla productos con campos:nombre (string)descripcion (text, opcional)precio (decimal)stock (integer)
 
-1. Ruta Estática de Bienvenida (/bienvenida)
+Datos de Prueba: Se incluyen productos de ejemplo (Laptop, Mouse, Teclado, Monitor) generados vía Seeder.
 
-Página de bienvenida con un diseño personalizado.
+Vista de Listado: Una interfaz limpia y moderna (Dark Mode) que muestra el inventario completo.
 
-Tema oscuro (fondo negro #111111) con acentos de color azul (#007bff).
+🛠️ Tecnologías UtilizadasFramework: Laravel 11.xLenguaje: PHP 8.2+Base de Datos: SQLiteFrontend: Blade Templates + CSS3
 
-Botón (CTA) que enlaza a la ruta dinámica de saludo.
-
-2. Ruta Dinámica de Saludo (/saludo/{nombre})
-
-Captura el parámetro {nombre} de la URL y lo muestra en un saludo personalizado.
-
-Tarjetas de Información Dinámica: El controlador calcula y muestra:
-
-[✅] El total de caracteres en el nombre.
-
-[✅] La hora actual de la visita.
-
-[✅] La fecha actual.
-
-🛠️ Tecnologías Utilizadas
-
-Framework: Laravel
-
-Lenguaje: PHP 8.2+
-
-Frontend: Vistas Blade con CSS3 personalizado (Flexbox, Grid, Animaciones).
-
-Fuente: Google Fonts (Inter).
-
-📂 Estructura del Código
-
-Extractos clave del código que hacen funcionar el proyecto.
-
-1. Controlador (app/Http/Controllers/PaginaController.php)
-
-Maneja la lógica para ambas rutas y pasa los datos a la vista de saludo.
-
-<?php
-namespace App\Http\Controllers;
-use Illuminate\Http\Request;
-
-class PaginaController extends Controller
-{
-    /**
-     * Método para la ruta estática /bienvenida.
-     */
-    public function mostrarBienvenida()
-    {
-        // Retorna la vista estática
-        return view('bienvenida');
-    }
-
-    /**
-     * Método para la ruta dinámica /saludo/{nombre}.
-     */
-    // CORREGIDO: Se eliminó el "public" duplicado que tenías
-    public function mostrarSaludo($nombre)
-    {
-        // 1. Calcula la longitud del nombre
-        $longitud = mb_strlen($nombre);
-
-        // 2. Obtiene fecha y hora (configuradas a 'America/Mexico_City')
-        $fecha = now()->format('d/m/Y');
-        $hora = now()->format('H:i');
-
-        // 3. Pasa todas las variables a la vista
-        return view('saludo', compact('nombre', 'longitud', 'fecha', 'hora'));
-    }
-}
-
-
-2. Definición de Rutas (routes/web.php)
-
-Define las dos rutas principales, enlazando cada una a su método correspondiente en el PaginaController.
-
-<?php
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PaginaController;
-
-// 1. Ruta Estática de Bienvenida
-Route::get('/bienvenida', [PaginaController::class, 'mostrarBienvenida']);
-
-// 2. Ruta Dinámica de Saludo
-Route::get('/saludo/{nombre}', [PaginaController::class, 'mostrarSaludo']);
-
-// Ruta raíz (opcional, redirige a bienvenida)
-Route::get('/', function () {
-    return redirect('/bienvenida');
+📂 Estructura del Código Relevante
+1. Migración (database/migrations/...create_productos_table.php)Define la estructura de la tabla en la base de datos.Schema::create('productos', function (Blueprint $table) {
+    $table->id();
+    $table->string('nombre');
+    $table->text('descripcion')->nullable();
+    $table->decimal('precio', 8, 2);
+    $table->integer('stock')->default(0);
+    $table->timestamps();
 });
-
-
-🚀 Instalación y Configuración
-
-Puedes ejecutar este proyecto localmente siguiendo estos pasos:
-
-Clonar el repositorio:
-
-git clone [https://github.com/josemanuelmanb875x/Practica_P1.git](https://github.com/josemanuelmanb875x/Practica_P1.git)
-
-
-Navegar a la carpeta del proyecto:
-
-cd practica_p1
-
-
-Instalar las dependencias de Composer:
-
+2. Seeder (database/seeders/ProductoSeeder.php)Puebla la base de datos con información inicial.DB::table('productos')->insert([
+    ['nombre' => 'Laptop Gamer', 'precio' => 15000.00, 'stock' => 10],
+    ['nombre' => 'Mouse Inalámbrico', 'precio' => 450.50, 'stock' => 50],
+    // ... más productos
+]);
+3. Controlador (ProductoController.php)Recupera los datos usando Eloquent y los envía a la vista.public function index()
+{
+    $productos = Producto::all(); // SELECT * FROM productos
+    return view('productos', compact('productos'));
+}
+🚀 Instalación y Pruebas Si deseas ejecutar este proyecto localmente:Clonar el repositorio:git clone [https://github.com/josemanuelmanb875x/Practica_P2.git](https://github.com/josemanuelmanb875x/Practica_P2.git)
+Instalar dependencias:cd Practica_P2
 composer install
+Configurar entorno:cp .env.example .env
+# Asegúrate de configurar DB_CONNECTION=sqlite en .env
+Preparar Base de Datos:touch database/database.sqlite
+php artisan migrate --seed
+Iniciar servidor:php artisan serve
+Ver el resultado: Abre http://127.0.0.1:8000/productos📸 Evidencia de FuncionamientoRuta /productos mostrando datos reales desde SQLite: 
 
-
-Copiar el archivo de entorno:
-
-cp .env.example .env
-
-
-Generar la llave de la aplicación:
-
-php artisan key:generate
-
-
-Iniciar el servidor de desarrollo:
-
-php artisan serve
-
-
-Abrir en el navegador:
-http://127.0.0.1:8000/bienvenida
-
-🌐 Rutas Disponibles
-
-URL
-
-Tipo
-
-Descripción
-
-/bienvenida
-
-Estática
-
-Muestra la página de bienvenida personalizada.
-
-/saludo/{nombre}
-
-Dinámica
-
-Muestra un saludo personalizado e información (ej. /saludo/Carlos).
-
-📸 Capturas de Pantalla
-
-¡Aquí están las capturas de pantalla de la aplicación funcionando!
-
-Ruta Estática (/bienvenida)
-
-Ruta Dinámica (/saludo)
-
-✍️ Autor
-
+Autor
 Jose Manuel
 
-Repositorio: josemanuelmanb875x/Practica_P1
-
-Proyecto para la Asignación 1 del curso de Laravel.
-
-📄 Licencia
-
-Este proyecto es de código abierto y está licenciado bajo la MIT license.
-
-🌟 Acerca de Laravel
-
-Laravel es un framework de aplicaciones web con una sintaxis expresiva y elegante. Creemos que el desarrollo debe ser una experiencia agradable y creativa para ser verdaderamente gratificante. Laravel intenta facilitar las tareas comunes utilizadas en la mayoría de los proyectos web.
+Repositorio: josemanuelmanb875x/Practica_P2
+📄 LicenciaEste proyecto es de código abierto y está licenciado bajo la MIT license.
